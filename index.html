@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#281723">
+<title>Money Dashboard</title>
+<meta name="apple-mobile-web-app-title" content="Money Dashboard">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#281723;--panel:#381f32;--inset:#301a2b;--line:#603a54;--text:#fff0f7;--muted:#e3bfd4;--accent:#ed9ec4;--accent-ink:#281723;--secondary:#c6a5e8;--debit:#e9ad86;--savings-transfer:#9bcdb9;--warn:#ffc0a6;--hero-bg:#63304f;--hero-text:#fff0f7;--hero-muted:#f0c9dd;--hero-line:#f0c9dd55;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.4}button,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:-.065em;line-height:1.04}h2{font-size:1.16rem;letter-spacing:-.025em}h3{font-size:1rem}small,.muted{color:var(--muted);font-size:.875rem}.shell{max-width:1100px;margin:auto;padding:0 28px}.top{display:flex;align-items:center;gap:14px;min-height:78px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:34px;height:34px;background:var(--accent);color:var(--accent-ink);border-radius:10px;font-size:1.15rem}.sample{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.875rem}.sample::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%}.layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:32px}.nav{display:flex;flex-direction:column;gap:5px;padding-top:33px}.nav button{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:12px;background:transparent;color:var(--muted);text-align:left;padding:8px 12px;font-weight:600;font-size:.9rem}.nav button[aria-current=page]{background:var(--panel);color:var(--accent)}.nav button:hover{background:var(--inset)}.icon{width:22px;display:inline-grid;place-items:center;font-size:1.16rem;font-weight:600;line-height:1}.main{min-width:0;padding:33px 0 46px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:23px}.subtitle{margin-top:8px;color:var(--muted);font-size:.9rem}.period{display:grid;gap:4px;flex-shrink:0}.period span{color:var(--muted);font-size:.875rem}.period select{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px;min-height:44px;max-width:100%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:19px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-width:0}.hero{padding:21px;border:0;background:var(--hero-bg);color:var(--hero-text)}.hero p,.hero small{color:var(--hero-muted)}.hero .big{font-size:clamp(2.35rem,7vw,3.65rem);font-weight:750;letter-spacing:-.07em;line-height:1.04;margin:9px 0 7px}.hero-details{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:13px;padding-top:13px;border-top:1px solid var(--hero-line)}.hero-details strong{display:block;margin-top:2px;font-size:1.08rem}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0}.metric .value{display:block;font-size:1.13rem;font-weight:700;letter-spacing:-.04em;margin:3px 0 0;overflow-wrap:anywhere}.metric small{display:block}.section{margin-top:15px}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.key{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.swatch{width:8px;height:8px;border-radius:2px;background:var(--accent)}.swatch.secondary{background:var(--secondary)}.swatch.debit{background:var(--debit)}.swatch.savings-transfer{background:var(--savings-transfer)}.spending-group+.spending-group{margin-top:15px}.spending-group .row strong{white-space:normal}.spending-group-title{margin:14px 0 3px}.payment-card .row strong{white-space:normal}.hero-details{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-legend-item{display:inline-flex;align-items:center;gap:5px}.chart{display:block;width:100%;height:172px}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0;padding-bottom:1px}.row strong{text-align:right;white-space:nowrap}.row p{font-size:.93rem}.row small{display:block;margin-top:2px}.bar,.mix{height:7px;background:var(--line);border-radius:20px;overflow:hidden}.bar span,.mix span{display:block;height:100%;background:var(--accent);border-radius:20px}.mix span{border-radius:0}.mix{background:var(--secondary);margin:12px 0}.bar{margin:8px 0 0}.bar .over{background:var(--warn)}.budget-row{padding:13px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0;padding-bottom:0}.budget-row .row{border:0;padding:0}.warning{color:var(--warn)}.positive{color:var(--accent)}.span{grid-column:1/-1}.list{display:grid;gap:14px}.pill{display:inline-block;background:var(--inset);color:var(--muted);border-radius:999px;padding:4px 9px;font-size:.875rem}.account h2{margin:6px 0}.account .balance{font-size:1.7rem;font-weight:720;letter-spacing:-.045em}.page-note{margin-top:15px}.overview-grid{grid-template-areas:"net trend" "metrics mix";grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}.overview-grid>.hero{grid-area:net}.overview-grid>.trend{grid-area:trend}.overview-grid>.overview-metrics{grid-area:metrics}.overview-grid>.spending-mix{grid-area:mix}.overview-metrics .metric{display:flex;flex-direction:column;justify-content:center}.tab-name{white-space:nowrap}
+@media(max-width:720px){.shell{padding:0 19px}.top{min-height:65px}.layout{display:block}.main{padding:23px 0 calc(83px + env(safe-area-inset-bottom,0px))}.heading{margin-bottom:17px}.nav{position:fixed;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.nav button{justify-content:center;flex-direction:column;gap:4px;padding:5px 1px;font-size:.79rem;min-height:52px}.grid{gap:11px}.section{margin-top:11px}.card{padding:15px}.hero{padding:18px}.overview-grid,.detail-grid{grid-template-columns:minmax(0,1fr)}.overview-grid{grid-template-areas:"net" "trend" "metrics" "mix"}.period select{padding:6px}.chart{height:150px}.brand{font-size:.95rem}}
+@media(max-width:370px){.shell{padding:0 12px}.heading{gap:6px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{gap:6px}.top{gap:8px}.tab-name{font-size:.73rem}}
+ .source-panel{margin-top:16px}
+.source-panel .card-head{align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.source-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.source-filters .period{flex-shrink:1;min-width:0}
+.source-table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}
+.source-table th,.source-table td{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.source-table td:first-child,.source-table th:first-child{padding-right:12px;overflow-wrap:anywhere}
+.source-table td:last-child,.source-table th:last-child{text-align:right}
+.source-table th{color:var(--muted);font-weight:600}
+.source-table tbody tr:last-child td{border-bottom:0}
+.source-table tfoot td{border-bottom:0;font-weight:700}
+.source-table tfoot td:last-child{white-space:nowrap}
+@media(max-width:470px){.source-filters{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.source-filters select{width:100%}}
+.sign-in{max-width:410px;margin:28px auto;padding:24px}
+.sign-in form{display:grid;gap:14px;margin-top:18px}
+.sign-in input,.sign-in select{box-sizing:border-box;width:100%;font:inherit;color:var(--text);background:#352032;border:1px solid var(--line);border-radius:9px;padding:10px}
+.sign-in .remember{display:flex;gap:8px;align-items:center}.sign-in .remember input{width:auto}
+.sign-in form button{font:inherit;font-weight:700;background:#ef9fc6;color:#281723;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.status-actions{display:flex;align-items:center;gap:8px}
+.text-button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:9px;padding:6px 9px;cursor:pointer}
+.shell{padding-top:env(safe-area-inset-top)}
+@media(max-width:370px){.top{gap:8px}.brand{font-size:1rem}.sample{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">∿</span> Money Dashboard</div>
+  <div class="status-actions"><div class="sample" id="data-status" role="status">Private dashboard</div><button type="button" class="text-button" id="sign-out" hidden>Disconnect</button></div>
+</header>
+<section class="card sign-in" id="sign-in">
+<h1>Money Dashboard</h1>
+<form id="access-form">
+<label class="period"><span>GitHub access token</span><input type="password" name="token" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+<label class="remember"><input type="checkbox" name="remember"> Remember on this iPhone</label>
+<button type="submit">Connect dashboard</button>
+</form>
+<p class="muted" id="access-message" role="status"></p>
+
+</section>
+<div class="layout" id="dashboard" hidden>
+<nav class="nav" aria-label="Dashboard views">
+  <button type="button" data-page="Overview" aria-current="page"><span class="icon" aria-hidden="true">◫</span><span class="tab-name">Overview</span></button>
+  <button type="button" data-page="Monthly"><span class="icon" aria-hidden="true">▤</span><span class="tab-name">Monthly</span></button>
+  <button type="button" data-page="Budget"><span class="icon" aria-hidden="true">◉</span><span class="tab-name">Budget</span></button>
+  <button type="button" data-page="Accounts"><span class="icon" aria-hidden="true">▱</span><span class="tab-name">Accounts</span></button>
+  <button type="button" data-page="Loans"><span class="icon" aria-hidden="true">≋</span><span class="tab-name">Loans</span></button>
+</nav>
+<main class="main" id="main">
+<div class="heading"><div><h1 id="title" tabindex="-1">Overview</h1><p class="subtitle" id="subtitle"></p></div><label class="period" id="period"><span>Period</span><select id="month"></select></label></div>
+<div id="view"></div>
+</main>
+</div>
+</div>
+<script src="./app.js"></script>
+<script src="./github-config.js"></script>
+<script src="./access.js"></script>
+<style>[hidden]{display:none!important}</style>
+</body>
+</html>

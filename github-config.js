@@ -1,0 +1,1 @@
+window.moneyDashboardGitHub = { owner: "", repository: "" };

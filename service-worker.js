@@ -1,4 +1,4 @@
-const cacheName = "money-dashboard-github-shell-v1";
+const cacheName = "money-dashboard-github-shell-v2";
 const shell = ["index.html", "app.js", "github-config.js", "access.js", "manifest.webmanifest",
   "icon-180.png", "icon-192.png", "icon-512.png"];
 const scope = new URL(self.registration.scope);
@@ -6,7 +6,7 @@ const shellUrls = shell.map(file => new URL(file, scope).href);
 const startPage = shellUrls[0];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shellUrls)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shellUrls)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {

@@ -1,1 +1,1 @@
-window.moneyDashboardGitHub = { owner: "", repository: "" };
+window.moneyDashboardGitHub = {"owner": "MoneyBoard", "repository": "dashboard-data"};

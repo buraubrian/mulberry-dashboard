@@ -9,7 +9,6 @@
   const message = document.querySelector("#access-message");
   const dashboard = document.querySelector("#dashboard");
   const status = document.querySelector("#data-status");
-  const disconnect = document.querySelector("#sign-out");
   let connection;
   let timer;
 
@@ -23,7 +22,6 @@
     connection = undefined;
     gate.hidden = false;
     dashboard.hidden = true;
-    disconnect.hidden = true;
     status.textContent = "Private dashboard";
     message.textContent = configured ? "" : "Waiting for the private GitHub repository to be connected.";
     button.disabled = !configured;
@@ -76,7 +74,6 @@
       }
       gate.hidden = true;
       dashboard.hidden = false;
-      disconnect.hidden = false;
       status.textContent = "Excel synced";
       window.dispatchEvent(new Event("resize"));
     } catch (error) {
@@ -111,7 +108,6 @@
     event.preventDefault();
     if (configured) connect(form.elements.token.value.trim(), form.elements.remember.checked);
   });
-  disconnect.addEventListener("click", () => { forget(); reset(); });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && connection) refresh(connection);
   });

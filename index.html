@@ -35,8 +35,6 @@
 .sign-in input,.sign-in select{box-sizing:border-box;width:100%;font:inherit;color:var(--text);background:#352032;border:1px solid var(--line);border-radius:9px;padding:10px}
 .sign-in .remember{display:flex;gap:8px;align-items:center}.sign-in .remember input{width:auto}
 .sign-in form button{font:inherit;font-weight:700;background:#ef9fc6;color:#281723;border:0;border-radius:9px;padding:10px;cursor:pointer}
-.status-actions{display:flex;align-items:center;gap:8px}
-.text-button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:9px;padding:6px 9px;cursor:pointer}
 .shell{padding-top:env(safe-area-inset-top)}
 @media(max-width:370px){.top{gap:8px}.brand{font-size:1rem}.sample{white-space:nowrap}}
 </style>
@@ -45,7 +43,7 @@
 <div class="shell">
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true">∿</span> Money Dashboard</div>
-  <div class="status-actions"><div class="sample" id="data-status" role="status">Private dashboard</div><button type="button" class="text-button" id="sign-out" hidden>Disconnect</button></div>
+  <div class="sample" id="data-status" role="status">Private dashboard</div>
 </header>
 <section class="card sign-in" id="sign-in">
 <h1>Money Dashboard</h1>
@@ -73,7 +71,7 @@
 </div>
 <script src="./app.js"></script>
 <script src="./github-config.js"></script>
-<script src="./access.js"></script>
+<script src="./access.js?v=3"></script>
 <style>[hidden]{display:none!important}</style>
 </body>
 </html>

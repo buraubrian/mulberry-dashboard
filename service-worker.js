@@ -1,5 +1,5 @@
-const cacheName = "money-dashboard-github-shell-v2";
-const shell = ["index.html", "app.js", "github-config.js", "access.js", "manifest.webmanifest",
+const cacheName = "money-dashboard-github-shell-v3";
+const shell = ["index.html", "app.js", "github-config.js", "access.js?v=3", "manifest.webmanifest",
   "icon-180.png", "icon-192.png", "icon-512.png"];
 const scope = new URL(self.registration.scope);
 const shellUrls = shell.map(file => new URL(file, scope).href);
